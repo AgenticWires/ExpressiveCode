@@ -123,6 +123,7 @@ The verbs change shape between languages, the meaning does not. Each language fi
 | C# | [`references/csharp.md`](writing-expressive-code/references/csharp.md) | [`references/csharp-verbs.md`](writing-expressive-code/references/csharp-verbs.md) |
 | Go | [`references/go.md`](writing-expressive-code/references/go.md) | [`references/go-verbs.md`](writing-expressive-code/references/go-verbs.md) |
 | Kotlin | [`references/kotlin.md`](writing-expressive-code/references/kotlin.md) | [`references/kotlin-verbs.md`](writing-expressive-code/references/kotlin-verbs.md) |
+| PHP | [`references/php.md`](writing-expressive-code/references/php.md) | [`references/php-verbs.md`](writing-expressive-code/references/php-verbs.md) |
 | Python | [`references/python.md`](writing-expressive-code/references/python.md) | [`references/python-verbs.md`](writing-expressive-code/references/python-verbs.md) |
 | Ruby | [`references/ruby.md`](writing-expressive-code/references/ruby.md) | [`references/ruby-verbs.md`](writing-expressive-code/references/ruby-verbs.md) |
 | Rust | [`references/rust.md`](writing-expressive-code/references/rust.md) | [`references/rust-verbs.md`](writing-expressive-code/references/rust-verbs.md) |

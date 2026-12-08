@@ -239,5 +239,5 @@ Read a reference only when the task needs it.
 | `references/workflows.md` | You build a feature, you refactor, or you review a diff: it holds the procedure for each. |
 | `references/architecture.md` | You add a unit or move one across homes. |
 | `references/operations.md` | You configure queues, rate limits, webhook delivery, the delivery pipeline, releases or dependency hygiene. |
-| `references/{bash,csharp,go,kotlin,python,ruby,rust,typescript}.md` | You write or review code in that language. |
-| `references/{csharp,go,kotlin,python,ruby,rust,typescript}-verbs.md` | No opened file shows a verb family you write; read only its section. |
+| `references/{bash,csharp,go,kotlin,php,python,ruby,rust,typescript}.md` | You write or review code in that language. |
+| `references/{csharp,go,kotlin,php,python,ruby,rust,typescript}-verbs.md` | No opened file shows a verb family you write; read only its section. |

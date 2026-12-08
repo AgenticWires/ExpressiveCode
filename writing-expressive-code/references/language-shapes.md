@@ -14,6 +14,7 @@ Negation inserts `Not` into the positive name and keeps the prefix. Each row sho
 | C# | `IsConnected`, `IsNotConnected` (property or method) | `FlagAsNotExtensive()`, `MarkAsNotRemoved()` | property `Name` | optional parameter `bool save = true`, call with `save: false` | `...Exception` (`UpdatingNonExistingResourceException`); `bool TryX(out value)` for a recoverable check | delegate or `Func<T, TResult>` | XML doc `/// <summary>` |
 | Go | `IsConnected()`, `IsNotConnected()` | `FlagAsNotExtensive()`, `MarkAsNotRemoved()` | `Name()` (no `Get` prefix), or a plain field | no named parameters: change the struct, then call `Save` once; a functional option (`WithoutSave()`) when a method needs options | error value: sentinel `ErrNotFound`, type `...Error`; wrap with `%w` | function value | `//` comment that starts with the name |
 | Kotlin | property `isConnected`, `isNotConnected` | `flagAsNotExtensive()`, `markAsNotRemoved()` | property `name` | default parameter `save: Boolean = true`, call with `save = false` | `...Exception`; `Result<T>` for a failure that the caller handles | `operator fun invoke()` | KDoc `/** */` |
+| PHP | `isConnected()`, `isNotConnected()` | `flagAsNotExtensive()`, `markAsNotRemoved()` | `public readonly` property `$name`, or `getName()` where siblings use it | named argument `bool $save = true`, call with `save: false` | `...Exception` with a default message, and a marker interface for the package (`InvalidRutException implements RutException`); `?? throw` for an `OrFail` method | `__invoke()` | PHPDoc `/** */` |
 | Python | property `is_connected`, `is_not_connected` | `flag_as_not_extensive()`, `mark_as_not_removed()` | property `name` | keyword-only argument `save=False` | `...Error` (`UpdatingNonExistingResourceError`) | `__call__` | docstring |
 | Ruby | `connected?`, `not_connected?` | `flag_as_not_extensive`, `mark_as_not_removed` | `attr_reader :name` | keyword argument `save: false` | `...Error`; a raising method ends with `!` (`validate!`) | `call` | RDoc or YARD `#` comment |
 | Rust | `is_connected()`, `is_not_connected()` | `flag_as_not_extensive()`, `mark_as_not_removed()` | `name()` (no `get_` prefix), or a public field | options struct with `impl Default`, or a builder setter (`save(false)`) | `Result<T, E>`; error type `...Error` in verb-object-error order | closure or `Fn` trait implementation | `///` with `# Errors` and `# Panics` |
@@ -29,6 +30,7 @@ The manifest names the framework and its version. The dependencies directory hol
 | C# | `.csproj`, `Directory.Packages.props`, `packages.lock.json` | `~/.nuget/packages/` | .NET coding conventions and Framework Design Guidelines | `dotnet format` | `dotnet build` with analyzers | `dotnet test` |
 | Go | `go.mod`, `go.sum` | module cache: `go env GOMODCACHE` | Effective Go, Go Code Review Comments | `gofmt -w .` or `goimports -w .` | `go vet ./...` | `go test ./...` |
 | Kotlin | `build.gradle.kts`, `gradle/libs.versions.toml` | `~/.gradle/caches/` | Kotlin coding conventions | `ktfmt` or `ktlint --format`, or the `spotlessApply` task | Detekt or compiler warnings | `./gradlew test` |
+| PHP | `composer.json`, `composer.lock` | `vendor/` | PER Coding Style, PSR-4 | `vendor/bin/php-cs-fixer fix`, `vendor/bin/pint` or `mago fmt` | `vendor/bin/phpstan analyse` or `vendor/bin/psalm`, or `mago lint` and `mago analyze` | `composer test`, `vendor/bin/phpunit` or `vendor/bin/pest` |
 | Python | `pyproject.toml`, `uv.lock`, `poetry.lock` or `requirements.txt` | `.venv/lib/python3.X/site-packages/` | PEP 8, PEP 257, PEP 484 | `ruff format` | `ruff check`, then `mypy` or `pyright` | `pytest` |
 | Ruby | `Gemfile`, `Gemfile.lock` | path from `bundle show <gem>` | The Ruby Style Guide (RuboCop) | `rubocop -A` | `srb tc` (Sorbet) or `steep check` | `rspec`, `minitest` or `rails test` |
 | Rust | `Cargo.toml`, `Cargo.lock` | `~/.cargo/registry/src/` | Rust API Guidelines | `cargo fmt` | `cargo clippy` | `cargo test` |
@@ -46,6 +48,7 @@ Each language file holds the naming forms, the ecosystem, the verbs that the lan
 | C# | `csharp.md` | `csharp-verbs.md` |
 | Go | `go.md` | `go-verbs.md` |
 | Kotlin | `kotlin.md` | `kotlin-verbs.md` |
+| PHP | `php.md` | `php-verbs.md` |
 | Python | `python.md` | `python-verbs.md` |
 | Ruby | `ruby.md` | `ruby-verbs.md` |
 | Rust | `rust.md` | `rust-verbs.md` |
