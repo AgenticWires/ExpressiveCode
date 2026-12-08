@@ -299,6 +299,8 @@ Tests let you change clean code without risk to its behavior. Ship tests with ea
 
 - Most tests start from the public entry point: an HTTP test or a command test. Write a unit test only for logic without side effects: value objects, enums, data objects and the collections that you build with `make()`.
 - One behavior per test. The name reads as a specification: "refunds a payment after a paid order gets cancelled".
+- Name a test that expects an error `{behavior}_throws()`, or `{behavior}_throws_{error_name}` when it expects one specific error: `rejects_an_unknown_rut_throws_invalid_rut`. Adapt the casing to the language.
+- Name a test that holds only under a condition `{behavior}_{when|unless}_{condition}`: the assertions pass when the condition is met. Example: `caches_columns_when_called_more_than_once`.
 - Structure each test as arrange, act, assert. It stands alone, needing neither other tests nor a particular order.
 - Test the behavior, not the implementation. Assert on outcomes: stored state, responses, dispatched work. Not on the private methods that ran.
 - Cover the edge cases and the failure paths: zero and negative values, a missing record, an unauthorized caller, a failing external call, an invalid transition.
