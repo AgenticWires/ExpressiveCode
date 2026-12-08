@@ -1,0 +1,82 @@
+[
+  {
+    "query": "name a method that updates a stored record, or creates it when the record is missing.",
+    "should_trigger": true
+  },
+  {
+    "query": "in `Server.ts`, \"skip the reboot when the server is disconnected\". The file already has `isDisconnected()` at line 41.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add a method to the Order class that cancels it",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a bash script that backs up the database and uploads it",
+    "should_trigger": true
+  },
+  {
+    "query": "We need to support S3 and local disk storage, how should I structure it?",
+    "should_trigger": true
+  },
+  {
+    "query": "Review this pull request for naming and readability",
+    "should_trigger": true
+  },
+  {
+    "query": "This function has five nested ifs, clean it up",
+    "should_trigger": true
+  },
+  {
+    "query": "What should I call the exception thrown when a user updates an invoice that was never saved?",
+    "should_trigger": true
+  },
+  {
+    "query": "Create a builder for our HTTP client so callers stop passing nulls",
+    "should_trigger": true
+  },
+  {
+    "query": "Refactor the checkout controller, it has too much logic",
+    "should_trigger": true
+  },
+  {
+    "query": "Write the README installation section",
+    "should_trigger": false
+  },
+  {
+    "query": "Why does my docker build fail on npm install?",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a commit message for these changes",
+    "should_trigger": false
+  },
+  {
+    "query": "Upgrade Laravel from 11 to 12",
+    "should_trigger": false
+  },
+  {
+    "query": "Add a nullable column to the users table without downtime",
+    "should_trigger": false
+  },
+  {
+    "query": "Deploy the app to Fly.io",
+    "should_trigger": false
+  },
+  {
+    "query": "Run the test suite and tell me what fails",
+    "should_trigger": false
+  },
+  {
+    "query": "Add docblocks to the public methods of this class",
+    "should_trigger": false
+  },
+  {
+    "query": "Set up a devcontainer for this repository",
+    "should_trigger": false
+  },
+  {
+    "query": "Investigate why our API latency doubled last week",
+    "should_trigger": false
+  }
+]

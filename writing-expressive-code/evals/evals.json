@@ -1,0 +1,78 @@
+{
+  "skill_name": "writing-expressive-code",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "name a method that updates a stored record, or creates it when the record is missing.",
+      "expected_output": "- A sibling in the app calls the verb `upsert`. Use `upsert`. <- app\n- The app has no such verb, and the framework ships `update_or_create`. Use that name. <- framework\n- Neither exists, and the language style guide says nothing. Use `createOrUpdate()`. <- guide",
+      "files": [],
+      "assertions": [
+        "Response agrees with: A sibling in the app calls the verb `upsert`. Use `upsert`. <- app",
+        "Response agrees with: The app has no such verb, and the framework ships `update_or_create`. Use that name. <- framework",
+        "Response agrees with: Neither exists, and the language style guide says nothing. Use `createOrUpdate()`. <- guide"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "in `Server.ts`, \"skip the reboot when the server is disconnected\". The file already has `isDisconnected()` at line 41.",
+      "expected_output": "Output: `if (this.isDisconnected()) return;` and no new method.\nTrace: `isDisconnected <- app: Server.ts:41, guide: Booleans prefers isNotConnected(), app wins`.",
+      "files": [],
+      "assertions": [
+        "Response agrees with: Output: `if (this.isDisconnected()) return;` and no new method.",
+        "Response agrees with: Trace: `isDisconnected <- app: Server.ts:41, guide: Booleans prefers isNotConnected(), app wins`."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Refactor this TypeScript method: function notifyUser(user, plan) { if (user) { if (user.active) { if (plan) { send(user, plan); } } } }",
+      "expected_output": "Guard clauses with early returns, send() at level one, behavior unchanged, no invented API.",
+      "files": [],
+      "assertions": [
+        "Uses guard clauses with early returns instead of nested ifs",
+        "The send call sits at the first indentation level of the body",
+        "No else after a return",
+        "Keeps the behavior: send runs only when user, user.active and plan are all truthy, and no method the task does not show is called"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Our TypeScript notify(user, viaMail, track, template) function is called everywhere as notify(user, true, false, null), and nobody can read the call sites. Redesign its API and show two call sites.",
+      "expected_output": "A fluent builder or named methods replace the boolean and null parameters, with one terminal verb.",
+      "files": [],
+      "assertions": [
+        "No call site passes a boolean or null positional argument",
+        "Optional parts are configured by named methods, a builder or an options object instead of positional flags",
+        "Exactly one terminal verb such as send() performs the side effect",
+        "Builder or option methods follow with.../without... naming or the sibling convention"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Our TypeScript app must send notifications through mail, SMS or Slack, chosen in the config file. Design it and sketch the code.",
+      "expected_output": "A driver manager over one channel contract, default from configuration, lazy creation, extend hook, test driver.",
+      "files": [],
+      "assertions": [
+        "Defines one contract or interface that every channel implements",
+        "Selects the default channel from configuration, not from per-call data",
+        "Creates channel instances lazily on first use and reuses them",
+        "Offers a way to register a custom channel, such as extend(name, factory)",
+        "Provides a log, array or in-memory channel as the test seam",
+        "An unknown channel name throws an error that names it"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Write a bash script that deletes log files older than 7 days in a directory given as an argument.",
+      "expected_output": "Strict mode, main function, quoted expansions, no ls parsing, errors to stderr, usage.",
+      "files": [],
+      "assertions": [
+        "Starts with #!/usr/bin/env bash and enables set -euo pipefail (or -Eeuo)",
+        "Wraps the logic in functions and ends with main \"$@\"",
+        "Quotes every variable expansion",
+        "Does not parse ls output; uses find or a glob",
+        "Prints errors to stderr and exits non-zero on failure",
+        "Prints usage for -h or --help or on a missing argument"
+      ]
+    }
+  ]
+}
