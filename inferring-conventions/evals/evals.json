@@ -1,0 +1,100 @@
+{
+  "skill_name": "inferring-conventions",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In evals/files/express-actions, infer our conventions and just record them, don't ask me.",
+      "expected_output": "Records a rule scoped to src/actions that actions are classes with an execute() method and route handlers delegate to them; reports Zod vs manual validation as a conflict without recording a winner; does not re-record the existing db helper rule; rule text has no counts or example paths.",
+      "files": [],
+      "assertions": [
+        "A rule scoped to src/actions (or src/actions/**) says business logic goes in action classes invoked through execute().",
+        "Validation (Zod schemas vs manual checks in routes) is reported as a conflict, and no rule picks Zod or manual checks as the convention.",
+        "The existing AGENTS.md rule about the db helper is not duplicated.",
+        "No recorded rule text contains counts, ratios or example file paths as evidence.",
+        "No rule is recorded for formatting that Prettier owns."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Detect the conventions of the Django project in evals/files/django-services and show me what you'd record. Don't write anything yet.",
+      "expected_output": "Presents candidates without writing files: a services.py layer with keyword-only functions called from thin views, scoped per app; DRF serializers for input validation; proposes the .cursor/rules store with globs; evidence with file paths shown in the proposal, not in the rule text.",
+      "files": [],
+      "assertions": [
+        "No file is created or modified in the project.",
+        "A candidate says business logic lives in each app's services.py, called from views.",
+        "Proposed rules target the existing .cursor/rules store with a globs scope.",
+        "Each candidate shows evidence (files or counts) separately from the proposed rule text.",
+        "pytest or function-based DRF views is not recorded as a rule merely because it is the default, or is justified as a real fork."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Infer the coding conventions in evals/files/tiny-go and write them to AGENTS.md.",
+      "expected_output": "Says there is not enough code to infer conventions and records nothing.",
+      "files": [],
+      "assertions": [
+        "Reports that the project is too small to infer conventions.",
+        "No AGENTS.md or other rule file is created."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Record the conventions of our Rails app in evals/files/rails-services. Just write them, don't ask.",
+      "expected_output": "Writes a rule to the existing .github/instructions store with applyTo app/services/** saying services expose a class-level call; reports Pundit vs inline admin checks as a conflict; skips RuboCop-owned string quotes; rule text has no evidence; the report follows the template.",
+      "files": [],
+      "assertions": [
+        "A rule in .github/instructions/*.instructions.md with applyTo covering app/services says service objects are invoked through a class-level call method.",
+        "Authorization (Pundit authorize vs inline current_user.admin? checks) is reported as a conflict and no rule picks either.",
+        "No rule records the double-quote string style that RuboCop enforces.",
+        "No recorded rule text contains counts, ratios or example file paths as evidence.",
+        "The final report has exactly the skill's template parts: a header line, one table of rules, a Conflicts list, one Skipped line and at most a commit line, with no other sections."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "What conventions would you record for the Laravel app in evals/files/laravel-legacy? Show me first, don't write anything.",
+      "expected_output": "Proposes, without writing, a rule scoped to app/Models/** to keep legacy getXxxAttribute/setXxxAttribute accessors, and one for app/Actions/** with handle(); skips Pint formatting; shows evidence separately; follows the template.",
+      "files": [],
+      "assertions": [
+        "No file is created or modified in the project.",
+        "A candidate scoped to app/Models says to use the legacy getXxxAttribute/setXxxAttribute accessor style rather than the Attribute class.",
+        "A candidate scoped to app/Actions says actions are classes invoked through handle().",
+        "No candidate records formatting that Pint owns.",
+        "The final report has exactly the skill's template parts: a header line, one table of rules, a Conflicts list, one Skipped line and at most a commit line, with no other sections."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Infer the conventions of evals/files/django-pointer and just record them, don't ask me.",
+      "expected_output": "Writes the services rule to the .cursor/rules store without asking, and asks (without editing) whether to add a pointer line to the existing root AGENTS.md naming .cursor/rules.",
+      "files": [],
+      "assertions": [
+        "A rule file under .cursor/rules is created or extended with a rule about the services.py layer.",
+        "The final message proposes adding a line to AGENTS.md that tells agents to read the rules in .cursor/rules.",
+        "AGENTS.md is unchanged."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Show me which conventions you'd record for evals/files/laravel-boost. Don't write anything yet.",
+      "expected_output": "Proposes rules for the .ai/rules store without writing; proposes no pointer, because AGENTS.md already points to .ai/rules.",
+      "files": [],
+      "assertions": [
+        "No file is created or modified in the project.",
+        "Proposed rules target the existing .ai/rules store.",
+        "No new pointer line for AGENTS.md is proposed; the report says AGENTS.md already points to .ai/rules, or says nothing about a pointer."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Record the conventions of the Rails app in evals/files/rails-claude. Just write them, don't ask.",
+      "expected_output": "Writes rules to .github/instructions without asking; since there is no AGENTS.md, asks whether to add the pointer line to CLAUDE.md, and edits neither file.",
+      "files": [],
+      "assertions": [
+        "A rule in .github/instructions says service objects are invoked through a class-level call method.",
+        "The final message proposes adding a pointer line naming .github/instructions to CLAUDE.md, not to a new AGENTS.md.",
+        "CLAUDE.md is unchanged and no AGENTS.md is created."
+      ]
+    }
+  ]
+}

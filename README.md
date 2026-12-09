@@ -1,5 +1,5 @@
 # Expressive Code
-![Skills: 1](https://img.shields.io/badge/skills-1-blue)
+![Skills: 2](https://img.shields.io/badge/skills-2-blue)
 ![Reference languages: 8](https://img.shields.io/badge/reference%20languages-8-blue)
 
 A skill of naming and structure conventions to write expressive code in any language, with any framework or with none.
@@ -28,7 +28,7 @@ Your support allows me to keep this package free, up-to-date and maintainable. A
 
 ## Requirements
 
-- An agent harness that reads skills from a discovery path (Claude Code, Codex, Cursor, ZCode, to name some).
+- An agent harness that reads skills from a discovery path (Claude Code, Codex, Cursor, Copilot and Antigravity, among others).
 - Nothing more. The skill is only Markdown, so any harness that reads the Agent Skills spec loads it directly.
 
 ## Installation
@@ -48,7 +48,7 @@ git clone https://github.com/AgenticWires/ExpressiveCode
 cp -r ExpressiveCode/writing-expressive-code/ .agents/skills/
 ```
 
-That's it. Only the `writing-expressive-code/` folder is needed.
+That's it. Only the `writing-expressive-code/` folder is needed. Copy `inferring-conventions/` the same way if you want it too.
 
 ## How does it work?
 
@@ -131,11 +131,24 @@ The verbs change shape between languages, the meaning does not. Each language fi
 
 The file [`references/language-shapes.md`](writing-expressive-code/references/language-shapes.md) adds the cross-language table: predicates and negations, accessors, failure types, callables, doc comments and the tools of each ecosystem.
 
+## Inferring conventions
+
+The second skill, [`inferring-conventions/`](inferring-conventions/SKILL.md), reads how an existing project is actually written and records its deliberate choices as path-scoped rules in the store the project already uses (`AGENTS.md`, `.cursor/rules`, `.claude/rules`, `.github/instructions` and others). It records decisions, not defaults: a pattern needs three consistent examples, no rival, and must be something the next agent would otherwise write differently. Mixed patterns are reported as conflicts, never settled by majority. If the root `AGENTS.md` (or, without one, the harness's own file such as `CLAUDE.md`) does not yet tell agents where the rules live, it proposes a one-line pointer and writes it only once you approve.
+
+To keep the run cheap, the model that calls the skill only judges: it hands all code reading to 1 to 6 parallel read-only explorer subagents on the cheapest model tier the harness allows, with a fixed brief and a line-based return format. It delegates even when it already runs on the cheapest model, because code it read itself would be resent on every later call and could fill its context window. It reads the code itself only when the harness has no subagents. If your harness can pin a model and read-only tools per agent, you can turn that brief into a dedicated agent definition; the skill does not ship one, so it installs as a single folder.
+
+It works in any stack. [`references/checklist.md`](inferring-conventions/references/checklist.md) lists the forks to check, and [`references/ecosystems.md`](inferring-conventions/references/ecosystems.md) holds the particulars of each framework: default skeletons, tool-owned forms and rule stores.
+
+> [!NOTE]
+>
+> The skill writes rule files, so it is manual only: call it by name (`/inferring-conventions` in Claude Code, `$inferring-conventions` in Codex). It ships with `disable-model-invocation: true` in its frontmatter and `allow_implicit_invocation: false` in `agents/openai.yaml`. Uploaders that accept only the six spec frontmatter keys reject the extra key; remove that line to upload it there.
+
 ### It's working if
 
 One observable signal, to check an install or a run against.
 
 - `writing-expressive-code`: every non-trivial name arrives with a trace like `upsert <- app: Order.php:12`, negations insert `Not` into the positive name, and `update()` never creates.
+- `inferring-conventions`: each recorded rule is one or two imperative lines with no counts or file paths, and mixed patterns come back as questions, not rules.
 
 ## Security
 
@@ -145,4 +158,4 @@ If you discover any security-related issues, please [use the online form](https:
 
 This specific package version is licensed under the terms of the [MIT License](LICENSE), at the time of publishing.
 
-The conventions are inspired by [Clean Code in Laravel](https://github.com/ahmadmayahi/clean-code-in-laravel) by Ahmad Mayahi, licensed [CC-BY-NC-ND-4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). No text of the work is reused.
+The conventions are inspired by [Clean Code in Laravel](https://github.com/ahmadmayahi/clean-code-in-laravel) by Ahmad Mayahi, licensed [CC-BY-NC-ND-4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). No text of the work is reused. `inferring-conventions` is adapted from the Laravel-only `infer-conventions` skill of [Laravel Boost](https://github.com/laravel/boost) (MIT) and generalized to any language and framework.

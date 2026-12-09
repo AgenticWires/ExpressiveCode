@@ -1,0 +1,3 @@
+{ "name": "shop-api", "type": "module", "scripts": { "test": "vitest", "lint": "eslint ." },
+  "dependencies": { "express": "^4.19.2", "zod": "^3.23.0", "pg": "^8.11.0" },
+  "devDependencies": { "typescript": "^5.4.0", "vitest": "^1.6.0", "eslint": "^9.0.0", "prettier": "^3.2.0", "supertest": "^7.0.0" } }

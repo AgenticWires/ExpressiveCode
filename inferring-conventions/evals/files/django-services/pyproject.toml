@@ -1,0 +1,7 @@
+[project]
+name = "shop"
+dependencies = ["django>=5.0", "djangorestframework>=3.15"]
+[project.optional-dependencies]
+dev = ["pytest", "pytest-django", "ruff"]
+[tool.ruff]
+line-length = 100
