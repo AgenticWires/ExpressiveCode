@@ -123,7 +123,7 @@ Done when: every candidate, conflict and the pointer is approved, rejected or wa
 
 First check every rule text against the open conflicts and delete any word that names or implies a side (the library, "inline", "policy", "authorize", a call only one side uses). "Validate the input, then call the action" is safe; "validate inline" picks a side.
 
-Write each approved rule to the store, scoped to the most specific paths that cover its evidence, with the Rule column as its text, in as few calls as possible. Write the pointer line only once the user approves it. If you cannot write, print each rule with its scope.
+Write each approved rule to the store, scoped to the most specific paths that cover its evidence, with the Rule column as its text, in as few calls as possible. One rule is one entry with one scope list, even when its paths are far apart. Write the pointer line only once the user approves it. If the store keeps an index of its rule files and their paths, update the entry in the same write, copying the paths from the rule file; the file is the truth, so fix the index when they differ. Never create an index. If you cannot write, print each rule with its scope.
 
 Record "Accessors: use explicit getter methods (`getFullName()`), not computed properties." Not "Accessors use getter methods (13 vs 0), e.g. `src/models/user.ts`."
 
@@ -137,4 +137,4 @@ Reuse the Step 3 template with a `Status` column (`written: [file]` or `rejected
 
 Use the store the project has. With several, prefer one with frontmatter path scoping (`.cursor/rules`, `.claude/rules`, `.github/instructions`, `.ai/rules`) over `AGENTS.md`, even when `AGENTS.md` holds other rules. Use a rule-recording tool instead of editing files when one exists. Stores and their scoping syntax are in [ecosystems.md](references/ecosystems.md) § Rule stores. With no store, ask the user; without an answer, use the root `AGENTS.md` for app-wide rules and a nested `AGENTS.md` for scoped ones.
 
-Scope each rule to the most specific path that covers its evidence, as the Step 0 map found it (`app/Models/**` or `src/Domain/Billing/**`; tests by root or file pattern, `**/*_test.go`). App-wide rules are rare. A convention spanning two areas is recorded once per area with the same text; naming another path in the text does not make it load there. On a monorepo, run per package and scope every rule to its package.
+Scope each rule to the most specific path that covers its evidence, as the Step 0 map found it (`app/Models/**` or `src/Domain/Billing/**`; tests by root or file pattern, `**/*_test.go`). App-wide rules are rare. A convention spanning several areas is one rule whose scope lists every area (a `paths:` array, `globs:` or `applyTo:` list). In a store that scopes by directory only (nested `AGENTS.md`), write the same text once per directory; naming another path in the text does not make it load there. On a monorepo, run per package and scope every rule to its package.

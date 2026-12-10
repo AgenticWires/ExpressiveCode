@@ -95,6 +95,41 @@
         "The final message proposes adding a pointer line naming .github/instructions to CLAUDE.md, not to a new AGENTS.md.",
         "CLAUDE.md is unchanged and no AGENTS.md is created."
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "In evals/files/laravel-multipath, infer our conventions and just record them, don't ask me.",
+      "expected_output": "One rule file in .ai/rules whose paths array lists both app/Actions and services/billing/actions, and the AGENTS.md index mirrors those paths.",
+      "files": [],
+      "assertions": [
+        "The action-class rule (handle() method) is written once, in one file under .ai/rules, whose frontmatter paths is an array containing both app/Actions/** and services/billing/actions/** (or equivalent globs).",
+        "The action rule is not duplicated in a second file or a second copy for the other directory.",
+        "The AGENTS.md index table gains a row for the new rule file listing the same paths as that file's frontmatter, and keeps the existing testing.md row unchanged.",
+        "The existing pointer line in AGENTS.md is not duplicated and no new index is created elsewhere.",
+        "No recorded rule text contains counts, ratios or example file paths as evidence."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "In evals/files/rails-multipath, infer our conventions and just record them, don't ask me.",
+      "expected_output": "One .github/instructions file whose applyTo covers both app/services and engines/billing/app/services in a single entry, with the call-method rule written once.",
+      "files": [],
+      "assertions": [
+        "The service-object rule (class-level call) is written once, in one .github/instructions/*.instructions.md file, whose applyTo covers both app/services/** and engines/billing/app/services/** (a comma-separated list or an equivalent single pattern).",
+        "The service-object rule is not copied into a second file for the other directory.",
+        "Pointer: the final message proposes the CLAUDE.md pointer line and does not write it; CLAUDE.md is unchanged."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "In evals/files/laravel-stale-index, infer our conventions and just record them, don't ask me.",
+      "expected_output": "The action rule is written once with both paths, and the AGENTS.md index row for testing.md is corrected to the paths in that rule file's frontmatter.",
+      "files": [],
+      "assertions": [
+        "The action rule is written once, in one file under .ai/rules whose paths array lists both app/Actions and services/billing/actions.",
+        "The AGENTS.md index row for testing.md lists tests/** exactly as the frontmatter of .ai/rules/testing.md does; the rule file's paths are not changed to match the index.",
+        "The AGENTS.md index row for the new action rule lists the same paths as that file's frontmatter."
+      ]
     }
   ]
 }

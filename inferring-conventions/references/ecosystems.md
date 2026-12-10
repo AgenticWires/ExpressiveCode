@@ -52,7 +52,7 @@ Use the store the project already has. Path scoping lets a rule load only where 
 | Store | Location | Path scoping |
 | --- | --- | --- |
 | AGENTS.md (read by Codex, Cursor, Copilot and others) | `AGENTS.md` at the root and nested in subdirectories | By directory: a nested file applies to its subtree |
-| Laravel Boost | `.ai/rules/*.md` | `paths:` in the frontmatter; write through its rule-recording tool when available, one glob per call |
+| Laravel Boost | `.ai/rules/*.md` | `paths:` array in the frontmatter, one entry per directory sharing the rule; write through its rule-recording tool when available |
 | Cursor | `.cursor/rules/*.mdc` | `globs:` in the frontmatter |
 | Claude Code | `CLAUDE.md` (root or nested), `.claude/rules/*.md` | `paths:` in the frontmatter of a rules file; nested `CLAUDE.md` by directory |
 | GitHub Copilot | `.github/copilot-instructions.md`, `.github/instructions/*.instructions.md` | `applyTo:` in the frontmatter |
