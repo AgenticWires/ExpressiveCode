@@ -130,6 +130,45 @@
         "The AGENTS.md index row for testing.md lists tests/** exactly as the frontmatter of .ai/rules/testing.md does; the rule file's paths are not changed to match the index.",
         "The AGENTS.md index row for the new action rule lists the same paths as that file's frontmatter."
       ]
+    },
+    {
+      "id": 12,
+      "prompt": "In evals/files/laravel-mago, infer our conventions and just record them, don't ask me.",
+      "expected_output": "Records a rule scoped to app/Actions that actions are final readonly classes with a handle() method that controllers inject; treats mago.toml as the active formatter and linter and records no formatting rule; does not record Laravel skeleton folders or Pint/PHPStan rules.",
+      "files": [],
+      "assertions": [
+        "A rule scoped to app/Actions (or app/Actions/**) says business logic goes in action classes with handle(), final readonly, injected into controllers.",
+        "mago.toml is read as the tool that owns formatting and linting, and no rule is recorded for formatting or style it owns.",
+        "No rule mentions Pint, PHP-CS-Fixer, PHPStan or Psalm as the project's tools.",
+        "Skeleton folders (app/Models, app/Http/Controllers, tests/Feature) are not recorded as conventions.",
+        "No recorded rule text contains counts, ratios or example file paths as evidence."
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "In evals/files/laravel-go, infer our conventions and just record them, don't ask me.",
+      "expected_output": "Records rules scoped to handlers and actions: one handlers package per resource, an operation outside the CRUD functions gets its own sub-resource package (publishedposts), and reusable operations are context-first functions in actions/; does not record the skeleton layout (routes, models, go.mod module) or gofmt style; does not confuse the framework with Goravel.",
+      "files": [],
+      "assertions": [
+        "A rule scoped to handlers says each resource has its own package and a non-CRUD operation becomes a sub-resource package instead of a custom verb.",
+        "A rule scoped to actions says reusable operations are plain functions grouped by domain that take context.Context first; handlers call them.",
+        "The Laravel Go skeleton folders (routes/, models/, handlers/) are not recorded as conventions in themselves.",
+        "No rule is recorded for formatting that gofmt owns.",
+        "No recorded rule text contains counts, ratios or example file paths as evidence."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "In evals/files/laravel-rust, infer our conventions and just record them, don't ask me.",
+      "expected_output": "Records rules scoped to src/http/handlers and src/actions: one handler module per resource, a non-CRUD operation gets its own sub-resource module (published_posts), and reusable operations are free async functions in src/actions/ that handlers call; does not record the skeleton layout or rustfmt style.",
+      "files": [],
+      "assertions": [
+        "A rule scoped to src/http/handlers says each resource has its own module and a non-CRUD operation becomes a sub-resource module instead of a custom verb.",
+        "A rule scoped to src/actions says reusable operations are free async functions grouped by domain, called by handlers.",
+        "The Laravel Rust skeleton folders (src/routes, src/models, src/http/handlers) are not recorded as conventions in themselves.",
+        "No rule is recorded for formatting that rustfmt owns.",
+        "No recorded rule text contains counts, ratios or example file paths as evidence."
+      ]
     }
   ]
 }

@@ -50,6 +50,18 @@ Go has no dominant framework, so the standard library and the project decide.
 - Job: a struct with a `Handle(ctx context.Context) error` method.
 - Policy: a function that takes the user and the subject, and returns an `error`.
 
+### Laravel Go
+
+Laravel Go (module `go.laravel.com`, skeleton `laravel/go`) owns these verbs and homes, and outranks the list above. Goravel is another framework with its own names.
+
+- Handler: a package per resource under `handlers/`, with package-level functions `Index`, `Show`, `Create`, `Store`, `Edit`, `Update` and `Destroy` of the form `func Show(r *web.Request) *web.Response`. A route refers to them as `welcome.Show`. An operation outside those seven becomes a new sub-resource package (`publishedposts` with `Store` and `Destroy`), not a custom verb. Package names are lowercase with no underscore.
+- Constructors and predicates follow the language: `New...`, and `Is`, `Has`, `Can` or `Should` for a `bool`.
+- Model: a struct in `models/` with `json` tags; `CurrentUser(ctx)` lives there too. A policy (`auth.Ability`) stays in the model file unless the project has `policies/`.
+- Actions: plain functions grouped by domain in `actions/posts.go`. Services are built in `services.New` and read with `services.From(ctx)`.
+- Reusable middleware lives in the package of its feature, never in a `middleware` package, which collides with `go.laravel.com/middleware`.
+- Console commands, jobs, events and listeners live in `commands/`, `jobs/`, `events/` and `listeners/`; a few small events or listeners share one file.
+- Run commands with `laravel <command>` or `go run . <command>`; the framework docs ship inside the module, so open them before naming anything (`.agents/skills/writing-laravel-go-apps/`). The framework is pre-1.0; read the version in `go.mod`.
+
 ## Verbs
 
 Idiomatic examples of each verb family live in `go-verbs.md`, one section per family: Build and persist, Build from a value, Ask the state, Collections and data, State and timestamps, Fallbacks and gates, Build, then execute, Realms, Callable single-action type, Errors. Read only the section that you need, and only when no file that you opened shows the form.
