@@ -40,7 +40,7 @@ PHP 8 has named arguments and default values. Use them for the deferral flag and
 
 - Manifest: `composer.json` and `composer.lock`. The key `require` names the framework (`laravel/framework`, the `symfony/*` components, `laminas/*`) and its version, and the PHP version (`"php": "^8.3"`). An idiom that the PHP version does not support, such as typed class constants before 8.3, never enters the code.
 - Framework source: `vendor/<vendor>/<package>/src/`. Open the file of the verb there.
-- Format: `vendor/bin/php-cs-fixer fix`, `vendor/bin/pint`, or `mago fmt`, as the configuration file of the project shows (`.php-cs-fixer.php`, `pint.json`, `mago.toml`).
+- Format: `vendor/bin/php-cs-fixer fix`, `vendor/bin/pint`, or `mago format`, as the configuration file of the project shows (`.php-cs-fixer.php`, `pint.json`, `mago.toml`).
 - Analyze: `vendor/bin/phpstan analyse` or `vendor/bin/psalm`, with the extension of the framework when the project has one, or `mago lint` and `mago analyze`. A baseline file holds known errors; never add a new error to it without a written reason.
 - Test: `composer test`, or `vendor/bin/phpunit` or `vendor/bin/pest`. A package tests against a framework through its test kit.
 

@@ -15,6 +15,8 @@ Read only the rows that match the stack found in Step 0. Each row tells you what
 | Stack | Manifest | Skeleton (defaults, do not record) | Common real forks |
 | --- | --- | --- | --- |
 | Laravel (PHP) | `composer.json` | `app/Http`, `app/Models`, `app/Providers`, `app/Console`, `app/Exceptions`, `routes/`, `database/`, `resources/`, `tests/Feature`, `tests/Unit` | Form Requests vs inline `validate()`; Actions (`handle`/`execute`/`__invoke`); Pest vs PHPUnit; Livewire vs Inertia; spatie/laravel-data vs readonly classes |
+| Laravel Go (Go) | `go.mod` requiring `go.laravel.com` | Official skeleton `laravel/go`: `bootstrap/app.go`, `routes/{web,api,channels}.go`, `handlers/<resource>/` packages, `models/`, `services/services.go`, `commands/`, `jobs/`, `events/`, `listeners/`, `database/{migrations,seeders,factories,schema}`, `resources/js/pages`, `tests/feature` with `tests.go`. Resource handlers use the CRUD functions `Index`, `Show`, `Create`, `Store`, `Edit`, `Update`, `Destroy`. Not Goravel (`goravel/framework`), a separate project with its own skeleton | Folders the skeleton lacks (`actions/`, `policies/`, `support/`, `workflows/`, `mails/`); sub-resource handler packages vs custom verbs on one resource; policies in the model file vs `policies/`; one `events` file vs a file per domain; `middleware` inside the feature package |
+| Laravel Rust (Rust) | `Cargo.toml` requiring `laravel-rust` | Official skeleton `laravel/rust`: a lib crate named `app`, `src/{app,lib,main,testing}.rs`, `src/routes/{web,api,channels}.rs`, `src/http/{handlers,middleware}/`, `src/models/` (model, factory and policy in one file), `src/config/`, `src/console/`, `src/events/`, `src/listeners/`, `database/migrations`, `resources/js/pages`, `tests/` with `#[laravel::test]`. Handlers are functions in a module per resource, not structs | Folders the skeleton lacks (`src/jobs/`, `src/services/`, `src/policies/`); sub-resource handler modules vs custom verbs on one resource; models, factories and policies in one file vs split; events grouped vs one file per type |
 | Symfony (PHP) | `composer.json` | `src/Controller`, `src/Entity`, `src/Repository`, `config/`, `templates/`, `migrations/` | attributes vs YAML routing; Messenger handlers vs direct services; DTOs with `#[MapRequestPayload]` vs forms |
 | Rails (Ruby) | `Gemfile` | `app/{models,controllers,views,helpers,jobs,mailers,channels}`, `config/`, `db/`, `test/` or `spec/` | service objects or interactors in `app/services`; concerns vs modules; RSpec vs Minitest; Hotwire vs a JS framework |
 | Django (Python) | `pyproject.toml`, `requirements*.txt` | per-app `models.py`, `views.py`, `urls.py`, `admin.py`, `apps.py`, `tests.py`, `migrations/` | class-based vs function views; DRF serializers vs forms; `services.py` or `selectors.py` layers; pytest vs unittest |
@@ -36,6 +38,9 @@ Read the configuration, not just the dependency list: the tool must be active an
 | Ecosystem | Formatters | Linters and analyzers | Codemods that rewrite forms |
 | --- | --- | --- | --- |
 | PHP | Pint, PHP-CS-Fixer | PHPStan, Psalm | Rector |
+| PHP (Mago) | `mago format` | `mago lint`, `mago analyze`, `mago guard` (dependency and structure rules) | `mago fix` (lint, analyzer and formatter fixes only, not Rector-style refactors) |
+| Go (Laravel Go) | `gofmt` | `go vet` | - |
+| Rust (Laravel Rust) | `cargo fmt` with `rustfmt.toml` | `cargo clippy --all-targets` | - |
 | Ruby | (RuboCop layout cops) | RuboCop, Standard | RuboCop autocorrect |
 | Python | Black, Ruff format | Ruff, Pylint, mypy, Pyright | Ruff fixes, pyupgrade |
 | JavaScript, TypeScript | Prettier, Biome | ESLint, Biome, `tsc` strict flags | ESLint fixers, jscodeshift |
@@ -45,6 +50,8 @@ Read the configuration, not just the dependency list: the tool must be active an
 | Rust | rustfmt | Clippy | `cargo fix`, Clippy fixes |
 | Elixir | `mix format` | Credo, Dialyzer | - |
 
+Mago is one binary (`mago.toml`; also `mago.{yaml,yml,json}` or `mago.dist.*`) that does the work of a formatter (PER-CS by default), a linter, a static analyzer that understands PHPStan and Psalm annotations, and an architectural guard. When `mago.toml` exists, treat it as the PHP formatter and linter owner and read its enabled rules; Pint, PHP-CS-Fixer, PHPStan and Psalm configs found beside it may be leftovers, so check which tool CI runs. Mago does not replace Rector. Laravel Go and Laravel Rust skeletons name no linter beyond the language's own; their `AGENTS.md` lists the commands.
+
 ## Rule stores
 
 Use the store the project already has. Path scoping lets a rule load only where it applies, so prefer a store that has it.
@@ -53,6 +60,7 @@ Use the store the project already has. Path scoping lets a rule load only where 
 | --- | --- | --- |
 | AGENTS.md (read by Codex, Cursor, Copilot and others) | `AGENTS.md` at the root and nested in subdirectories | By directory: a nested file applies to its subtree |
 | Laravel Boost | `.ai/rules/*.md` | `paths:` array in the frontmatter, one entry per directory sharing the rule; write through its rule-recording tool when available |
+| Laravel Go, Laravel Rust skeletons | `AGENTS.md`, `CLAUDE.md`, `.agents/skills/` | By directory only; the skeleton rules are defaults, so do not re-record them |
 | Cursor | `.cursor/rules/*.mdc` | `globs:` in the frontmatter |
 | Claude Code | `CLAUDE.md` (root or nested), `.claude/rules/*.md` | `paths:` in the frontmatter of a rules file; nested `CLAUDE.md` by directory |
 | GitHub Copilot | `.github/copilot-instructions.md`, `.github/instructions/*.instructions.md` | `applyTo:` in the frontmatter |

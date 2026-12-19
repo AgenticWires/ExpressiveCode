@@ -52,6 +52,18 @@ Axum, Actix Web and Rocket own the trait of a transport handler. SQLx, SeaORM an
 - Job: a struct that derives the trait of the queue, with an async `handle(self)` method.
 - Policy: a trait or a module whose method returns a `bool` for an ability.
 
+### Laravel Rust
+
+Laravel Rust (crate `laravel-rust`, skeleton `laravel/rust`) owns these verbs and homes, and outranks the list above.
+
+- Handler: a free `async fn` in a module per resource under `src/http/handlers/`, named for the CRUD action: `index`, `show`, `create`, `store`, `edit`, `update`, `destroy`, as `pub async fn show() -> Page`. A route refers to it as `welcome::show`. An operation outside those seven becomes a new sub-resource module, not a custom verb.
+- Routes: `pub fn routes(route: &mut Router)` in `src/routes/{web,api,channels}.rs`.
+- Model: a struct in `src/models/` marked `#[model]`; its factory (`#[factory(User)]`) and policy (`#[policy]`) stay in the same file. Input is a `Valid<T>` or `Query<T>` extractor.
+- Console command: an `async fn` with `#[command("name")]` in `src/console/`. Events and listeners live in `src/events/` and `src/listeners/`.
+- The skeleton has no facades; calls go through the `laravel::` crate and its macros (`create!`, `props!`, `schema!`).
+- Test: `#[laravel::test] async fn the_welcome_page_renders(app: Application)`, in `tests/`.
+- Run commands with `laravel <command>` or `cargo run -- <command>`; format with `cargo fmt`, lint with `cargo clippy --all-targets`. The framework docs ship with the crate (`.agents/skills/writing-laravel-rust-apps/`). The framework is pre-1.0; read the version in `Cargo.toml`.
+
 ## Verbs
 
 Idiomatic examples of each verb family live in `rust-verbs.md`, one section per family: Build and persist, Build from a value, Ask the state, Collections and data, State and timestamps, Fallbacks and gates, Build, then execute, Realms, Callable single-action type, Errors. Read only the section that you need, and only when no file that you opened shows the form.
