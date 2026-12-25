@@ -119,6 +119,7 @@ The comment does not repeat the name, a type or a value that the code shows.
 
 ## File organization
 
+- Separate the tasks of a body with one blank line, and give each `{ }` body its own lines. Expression-bodied members (`=>`) and auto-properties (`{ get; set; }`) stay on one line.
 - Put one type in one file, and name the file after the type: `Article.cs`.
 - A folder is a namespace, and it takes the name of the domain. Do not create a `Helpers`, `Common` or `Utils` namespace.
 - Order the members of a type: fields and constants, constructors, properties, public methods, private methods. Each private helper sits below the method that calls it.

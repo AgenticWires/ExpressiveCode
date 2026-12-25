@@ -101,6 +101,7 @@ The prose of the comment does not repeat the signature. The YARD tags hold the t
 
 ## File organization
 
+- Separate the tasks of a body with one blank line. A modifier guard (`return if paid?`) is one line; an `if`, `def` or `do` that opens a body closes with `end` on its own line, never `if paid? then return end`.
 - Put one class or module in one file, with the snake_case name of the class (`article.rb`).
 - The files of one domain sit in one directory, named after the domain. No file `helpers.rb`, `utils.rb` or `common.rb`.
 - Public methods come first. Private methods come after `private`, below the method that calls them.

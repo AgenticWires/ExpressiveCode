@@ -105,6 +105,7 @@ func Users(ctx context.Context, directory string) ([]User, error) {
 		if errors.Is(err, ErrCorruptUserFile) {
 			continue
 		}
+
 		if err != nil {
 			return nil, err
 		}
@@ -121,7 +122,7 @@ The comment does not repeat the parameter types. It states the return case and t
 ## File organization
 
 - Put a high-level function first, then the private helpers that it calls, so that the file reads top-down.
-- Use one blank line to separate the phases of a function: setup, guards, main work, return.
+- Separate the tasks of a body with one blank line, and give each `{ }` body its own lines, although `gofmt` accepts a one-line function. The check of an error sits directly under the call that returns it: both are one task. A blank line follows its closing brace.
 - Keep a type with its enums and its policies in the same file. Go does not need one type for each file.
 - Do not create a `helpers`, `common` or `utils` package. Name the package after the domain.
 - Use a comment for a reason that the code does not show. Do not narrate the code.
@@ -134,6 +135,7 @@ The name of a test is a sentence that states the behavior. Go 1.24 and later pro
 func TestUsersCanCreateAPost(t *testing.T) {
 	ctx := t.Context()
 	user := testUser(t)
+
 	post, err := posts.Create(ctx, user, posts.NewPost{Title: "Hello World"})
 	if err != nil {
 		t.Fatalf("create post: %v", err)
@@ -143,6 +145,7 @@ func TestUsersCanCreateAPost(t *testing.T) {
 	if err != nil {
 		t.Fatalf("find post: %v", err)
 	}
+
 	if stored.UserID != user.ID {
 		t.Errorf("stored.UserID = %d, want %d", stored.UserID, user.ID)
 	}

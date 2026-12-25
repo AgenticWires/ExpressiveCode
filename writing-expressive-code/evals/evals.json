@@ -73,6 +73,41 @@
         "Prints errors to stderr and exits non-zero on failure",
         "Prints usage for -h or --help or on a missing argument"
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Clean up this PHP method: public function settle(Invoice $invoice) { $total = $invoice->total; $paid = $invoice->payments->sum(\"amount\"); if ($paid < $total) { $invoice->status = \"partial\"; $invoice->save(); return; } // Overpayments are refunded, see Bug #5488\nif ($paid > $total) { $this->refunds->issue($invoice, $paid - $total); } $invoice->status = \"settled\"; $invoice->save(); event(new InvoiceSettled($invoice)); }",
+      "expected_output": "Each task of the body is separated by one blank line, each opened block sits on its own lines, the comment stays on top of the block that it explains, behavior unchanged.",
+      "files": [],
+      "assertions": [
+        "A blank line separates the variable assignments, each if block, and the calls that follow",
+        "Every { } body is on its own lines, with one statement per line",
+        "The Bug #5488 comment sits directly above the overpayment check, with a blank line above the comment",
+        "No blank line follows an opening brace or precedes a closing brace"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Write the same function in PHP, TypeScript, Python, Go, Rust, C#, Kotlin, Ruby and Bash: given a list of order lines (price in cents, quantity) and an optional coupon percentage, it rejects an empty list, adds up the subtotal skipping lines with quantity zero, applies the coupon when there is one, logs the total, and returns it.",
+      "expected_output": "Nine idiomatic functions. In each, a blank line separates guards, declarations, loop, coupon block, log call and return, and no opened block is written inline.",
+      "files": [],
+      "assertions": [
+        "In every language, a blank line separates the declarations, each control block, the log call and the return",
+        "In no language does a control statement or function with a delimited body sit on one line",
+        "In Go, an error check, if any, sits directly under the call that returns the error",
+        "Each version is idiomatic for its language and keeps the same behavior"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Add a restock(sku, quantity) method to this TypeScript class. It rejects a quantity below 1, raises the stock, clears the backorder flag when there is one, saves and logs. class Inventory { \n  reserve(sku: string, quantity: number): void {\n    const item = this.items.find(sku);\n    const left = item.stock - quantity;\n    if (left < 0) { item.backordered = true; this.items.save(item); return; }\n    item.stock = left;\n    this.items.save(item);\n    this.logger.info(`reserved ${sku}`);\n  }\n}",
+      "expected_output": "The new method separates its tasks with blank lines and opens whole blocks although its sibling does not. The existing method stays as it was.",
+      "files": [],
+      "assertions": [
+        "In restock, a blank line separates the guard, the lines that change the item, any control block and the final calls",
+        "In restock, every { } body is on its own lines",
+        "The existing reserve method is unchanged"
+      ]
     }
   ]
 }

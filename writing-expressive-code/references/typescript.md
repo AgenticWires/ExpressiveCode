@@ -113,6 +113,7 @@ The comment does not repeat a type that the signature shows. The summary says wh
 
 ## File organization
 
+- Separate the tasks of a body with one blank line, and give each `{ }` body its own lines. An arrow function of one expression and a guard without braces (`if (!plan) return;`) stay on one line, unless the linter asks for braces (`curly`).
 - One module is one file. Name the file after the domain, with the case that siblings use.
 - Export each public member with `export`. Use one default export for a page or a route, as the framework asks.
 - Order the members of a file: the types, the constants, the main class or function, then the helpers.

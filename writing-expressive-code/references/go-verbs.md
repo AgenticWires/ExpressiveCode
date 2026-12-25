@@ -75,19 +75,36 @@ For JSON, the standard library owns the verb: implement `UnmarshalJSON` on the t
 ## Ask the state
 
 ```go
-func (s *Server) IsConnected() bool     { return s.conn != nil }
-func (s *Server) IsNotConnected() bool  { return !s.IsConnected() }
-func (s *Server) ShouldReboot() bool    { return s.status == StatusIdle }
-func (s *Server) ShouldNotReboot() bool { return !s.ShouldReboot() }
+func (s *Server) IsConnected() bool {
+	return s.conn != nil
+}
+
+func (s *Server) IsNotConnected() bool {
+	return !s.IsConnected()
+}
+
+func (s *Server) ShouldReboot() bool {
+	return s.status == StatusIdle
+}
+
+func (s *Server) ShouldNotReboot() bool {
+	return !s.ShouldReboot()
+}
 
 // Is reports whether the two articles are the same record.
-func (a Article) Is(other Article) bool { return a.ID == other.ID }
+func (a Article) Is(other Article) bool {
+	return a.ID == other.ID
+}
 
 // IsValid reports whether the article can be stored.
-func (a Article) IsValid() bool { return a.validate() == nil }
+func (a Article) IsValid() bool {
+	return a.validate() == nil
+}
 
 // Validate returns ErrInvalidArticle when the article cannot be stored.
-func (a Article) Validate() error { return a.validate() }
+func (a Article) Validate() error {
+	return a.validate()
+}
 
 func (a Article) validate() error {
 	if strings.TrimSpace(a.Path) == "" {
@@ -243,6 +260,7 @@ func (b DatabaseBackup) Run(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("create backup file: %w", err)
 	}
+
 	defer b.database.clearTemp()
 
 	if err := b.database.handle(ctx, file, b.options); err != nil {
