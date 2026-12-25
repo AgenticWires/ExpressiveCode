@@ -123,6 +123,7 @@ The comment does not repeat the parameter types. It links a type with square bra
 
 ## File organization
 
+- Separate the tasks of a body with one blank line, the tail expression included, and give each `{ }` body its own lines. `cargo fmt` keeps blank lines but never adds them. Where it joins a short `let ... else { return }` or an `if` expression on one line, its output wins.
 - A module is a file, or a directory with `mod.rs`. Name the module after the domain.
 - In one file, put the type first, then its `impl` block. In the block, put the constructor first, then the public methods, then the private methods.
 - Write each setter of a builder before the verb that ends the chain, so that the file reads in the order of a call.

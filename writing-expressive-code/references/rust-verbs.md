@@ -476,6 +476,7 @@ impl Article {
             by: remover.id,
             reason: reason.into(),
         });
+
         self.restoration = None;
 
         if options.save {
@@ -499,6 +500,7 @@ impl Article {
             by: restorer.id,
             reason: reason.into(),
         });
+
         self.removal = None;
 
         if options.save {
@@ -579,7 +581,11 @@ impl ArticleQuery {
 
     /// Applies `clauses` when `condition` holds.
     pub fn when(self, condition: bool, clauses: impl FnOnce(Self) -> Self) -> Self {
-        if condition { clauses(self) } else { self }
+        if condition {
+            clauses(self)
+        } else {
+            self
+        }
     }
 
     /// Applies `clauses` when `condition` does not hold.

@@ -115,6 +115,7 @@ The comment does not repeat the types that the signature shows.
 
 ## File organization
 
+- Separate the tasks of a body with one blank line, and give each `{ }` body its own lines. A lambda of one expression (`{ it.email }`) and an `if` used as an expression without braces stay on one line.
 - A file has the name of its main type (`Article.kt`), or the name of its content when it holds top-level functions (`Users.kt`).
 - A package is named after the domain, in lowercase. No `util`, `utils`, `common` or `helpers` package.
 - A high-level function comes first. The private functions that it calls come below it.

@@ -110,6 +110,7 @@ The summary is one line. It says what the function does in context. The docstrin
 
 ## File organization
 
+- Separate the tasks of a body with one blank line: PEP 8 asks for them between logical sections. Never write a body after the colon (`if paid: return`). A docstring sits directly on the first statement.
 - A module is a file with a `snake_case` name. Name the module after the domain (`billing.py`, `articles.py`).
 - In a class, put the class attributes first, then `__init__`, then the `classmethod` constructors, then the properties, then the public methods, then the private methods (`_name`).
 - Group the imports in this order: the standard library, the third-party packages, then the local modules.

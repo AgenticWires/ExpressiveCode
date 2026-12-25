@@ -123,6 +123,7 @@ A fluent method documents `@return $this`. A promoted constructor states once: `
 
 ## File organization
 
+- Separate the tasks of a body with one blank line, and give each `{ }` body its own lines. An arrow function (`fn`), a `match` arm and the empty body of a promoted constructor (`{}`) stay on one line.
 - Put one class, interface, trait or enum in one file, named after it, under the PSR-4 path of its namespace (`src/Exceptions/InvalidRutException.php`).
 - The files of one domain sit in one namespace, with sub-namespaces by role where siblings use them: `Contracts`, `Concerns`, `Enums`, `Events`, `Exceptions`, `Http`, `Models` or `Entity`, `Rules`. No `Helpers.php`, `Utils.php` or `Common` namespace.
 - Order in a class: traits, constants, static properties, properties, constructor, public methods, then protected and private methods below the method that calls them.

@@ -62,28 +62,41 @@ usage() {
 
 fail() {
   printf '%s\n' "$*" >&2
+
   exit 1
 }
 
 main() {
   local dry_run=false
+
   while (($#)); do
     case "$1" in
       --dry-run) dry_run=true ;;
-      -h | --help) usage; return 0 ;;
+      -h | --help)
+        usage
+
+        return 0
+        ;;
       -*) fail "Unknown option: $1" ;;
       *) break ;;
     esac
+
     shift
   done
 
-  (($# == 1)) || { usage >&2; exit 2; }
+  if (($# != 1)); then
+    usage >&2
+
+    exit 2
+  fi
+
   local database="$1"
 
   is_disk_full && fail "No space left in ${BACKUP_DIR}"
 
   local backup_path
   backup_path="$(create_backup "${database}")"
+
   [[ "${dry_run}" == true ]] && return 0
 
   push_backup "${backup_path}"
@@ -93,6 +106,8 @@ main "$@"
 ```
 
 `main` reads like the summary of the script. Each step is one named function, so the body stays at one or two indentation levels.
+
+Separate the tasks of a body with one blank line, and give each `{ }`, `then` and `do` body its own lines. `then` and `do` stay on the line of their keyword. A `local` sits directly on the assignment that fills it. One short step after `&&` or `||` stays on one line, and so does a short `case` arm; two steps after `||` become an `if`.
 
 ## Verbs
 
@@ -125,6 +140,7 @@ is_not_connected() {
 save_config() {
   local target="$1" contents="$2" temporary
   temporary="$(mktemp "${target}.XXXXXX")"
+
   printf '%s\n' "${contents}" >"${temporary}"
   mv -- "${temporary}" "${target}"
 }

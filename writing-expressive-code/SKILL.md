@@ -96,6 +96,37 @@ Generated code drifts to the left column: it passes tests, yet the reader must d
 
 Body shape: the method body is level one. One level is the goal, two is normal, three is acceptable once. Three levels twice, four levels, or a body far past 10 lines mean mixed responsibilities: extract a method named for each. Flat dispatch tables and data declarations are exempt.
 
+## Blocks and blank lines
+
+The eye finds the steps of a body by its gaps. These two rules hold in every language:
+
+- **One blank line between tasks.** A task is a run of lines that do one thing: a group of declarations, a control block (`if`, loop, `switch`, `try`), a group of calls, the final `return` or `throw`. Lines of one kind that serve one purpose stay together. A comment sits directly on the task that it explains, with the blank line above the comment. No blank line follows an opening delimiter or precedes a closing one.
+- **An opened block is a whole block.** When a statement, function or multi-statement closure opens a body (`{`, `:`, `do`, `then`), the body goes on its own lines, one statement per line, even when it holds one short statement.
+
+<example>
+
+Input: `$foo = 'bar'; $baz = 'quz'; if ($foo === 'bar') { $baz = 'already bar'; return; } // Foo is required to fix Bug #5488`
+
+Output:
+
+```php
+$foo = 'bar';
+$baz = 'quz';
+
+// Foo is required to fix Bug #5488
+if ($foo === 'bar') {
+    $baz = 'already bar';
+
+    return;
+}
+```
+
+</example>
+
+These open no block and stay on one line: a guard without delimiters (`if (!plan) return;`, `return unless plan`), a closure or an arrow that holds one expression, an empty body, a data literal. Consecutive one-line guards form one task.
+
+A formatter or a written project rule outranks this section. A sibling that is a wall of text does not: it shows no convention, so space the lines that you write and leave the others. The "File organization" or "Script layout" section of each language file holds the exceptions of that language.
+
 ## Verb dictionary
 
 Semantics are fixed; form is flexible. The verb alone tells the caller: memory or persistence, boolean or failure, local or remote. Render each camelCase verb the way existing code does (`is_not_connected` in Python); when no file shows the form, read `references/language-shapes.md`.
@@ -222,6 +253,7 @@ Give what you wrote or reviewed one final pass:
 - Each non-trivial naming or style decision carries a source in its trace.
 - Before each new helper, verb or pattern, a helper search has run, and each pattern decision has one trace line that states its actual input and reason before the arrow.
 - No line of the diff matches the left column of the gotchas table.
+- A blank line separates the tasks in each body that you wrote, and no opened block sits on one line.
 - Each verb and each negation agrees with the dictionary, and the naming, structure and documentation rules hold in each changed file.
 - No non-negotiable is broken.
 - New collaborators still arrive from outside, reflection still decides no behavior, and tests still build, fake and assert as before.
